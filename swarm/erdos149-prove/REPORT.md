@@ -2,9 +2,8 @@
 
 **Status: partial.** The formalization is faithful (no exploitable quirk). The conjecture is now
 proved in Lean for Δ ≤ 2, along with a set of structural lemmas, the main one being the
-**core-of-a-counterexample** theorem. Computationally, a Δ ≤ 4 graph with sq ≥ 21 must contain a
-connected subgraph with δ ≥ 3 on at least 13 vertices. See the n = 13 note at the end for the
-status of the 14-vertex bound.
+**core-of-a-counterexample** theorem. Computationally (geng plus a Python script, not Lean-verified), **every graph with Δ ≤ 4 on at
+most 13 vertices has sq ≤ 20.** A counterexample therefore needs at least 14 vertices.
 
 ## 1. Formalization audit (`Erdos149.erdos_149`)
 
@@ -109,14 +108,16 @@ function was cross-checked against the definition on 200 random graphs):
 | connected, 3 ≤ d ≤ 4, n = 10 | 4,414 | 0 | – |
 | connected, 3 ≤ d ≤ 4, n = 11 | 35,452 | 0 | – |
 | connected, 3 ≤ d ≤ 4, n = 12 | 327,041 | 4 (all 4-regular, core = all 24 edges) | 4/4 |
+| connected, 3 ≤ d ≤ 4, n = 13 | 3,325,439 | 19 (all 4-regular) | 19/19 |
 | 4-regular connected, n = 13 | 10,778 | 19 | 19/19 |
 | 4-regular connected, n = 14 | 88,168 | 170 | 170/170 |
 
 Consequences:
-- With (R2) and (R3), **every graph with Δ ≤ 4 on ≤ 12 vertices has sq ≤ 20.** Graphs with
+- With (R2) and (R3), **every graph with Δ ≤ 4 on ≤ 13 vertices has sq ≤ 20**, so a counterexample has n ≥ 14. Graphs with
   Δ ≤ 3 have conf ≤ 12, hence an empty core.
 - **The 20-core filter discards about 99.8% of 4-regular graphs** without any SAT call. When
   the core is nonempty it was the whole edge set in every case seen.
-
-The δ ≥ 3, n = 13 run (about 3.5M graphs) is in progress (`n13_d3.txt` in the scratchpad). See
-the addendum below if it has finished.
+- For n ≥ 14, only 4-regular graphs or graphs with a few independent degree-3 vertices
+  can have a nonempty core. Suggested search pipeline: `geng -c -d3 -D4 n`, then discard graphs
+  whose degree-3 vertices are not independent, then compute the 20-core, then SAT only on
+  nonempty cores.
