@@ -76,3 +76,8 @@ everywhere. For primes (Z₂₉, Z₃₁, Z₃₇) the same code finds invariant
    solutions in seconds and can be run with any seed in parallel.
 
 ## Lottery results (filled at the end)
+Both Z₆₅ lottery runs were stopped by hand with no solution. The machine was shared, so they got
+only about 24 and 18 CPU-minutes, at roughly 6e5 and 5e4 nodes/s.
+- Seed 7, plain backtracking, restart every 1e9 nodes: about 8e8 nodes, 0 perfect starters.
+- Seed 11, exact lookahead, restart every 2e7 nodes: about 5e7 nodes, 0 perfect starters.
+These counts are a negligible fraction of the ≳1e14 nodes the extrapolation calls for.

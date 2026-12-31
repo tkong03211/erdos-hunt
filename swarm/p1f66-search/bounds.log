@@ -37,8 +37,8 @@ Z_45: all 9 exhausted, 0 perfect
 
 ## Z_65 unrestricted starters (lottery runs)
 ejection-chain local search (ls_search.c): cannot even complete Z_27 (best 12/13 pairs in 60 s) -> abandoned
-backtracking, restarts every 1e9 nodes, seed 7, 1 core, ~90 min    : see REPORT.md final line (no solution)
-backtracking + exact lookahead MRV, restarts every 2e7 nodes, seed 11, 1 core, ~80 min : see REPORT.md (no solution)
+backtracking, restarts every 1e9 nodes, seed 7, ~24 CPU-min (~8e8 nodes): no solution
+backtracking + exact lookahead MRV, restarts every 2e7 nodes, seed 11, ~18 CPU-min (~5e7 nodes): no solution
 
 ## Literature calibration
 Pike K56 (even starter in Z_54 from merged Z_27 starters, Wolfe method): ~1,064,700 CPU-hours.
