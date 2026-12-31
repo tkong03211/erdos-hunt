@@ -1,0 +1,14 @@
+import ErdosHunt
+
+#print axioms Erdos149Small.strongChromaticIndex_eq_zero_of_edgeSet_empty
+#print axioms Erdos149Small.strongChromaticIndex_eq_zero_of_maxDegree_eq_zero
+#print axioms Erdos149Small.erdos_149_maxDegree_le_two
+#print axioms Erdos149Small.real_bound_iff
+#print axioms Erdos149Small.erdos_149_of_card_edgeSet_le
+#print axioms Erdos149Small.card_gt_of_counterexample
+#print axioms Erdos149Small.one_le_strongChromaticIndex_of_adj
+#print axioms Erdos149Small.strongChromaticIndex_K2
+#print axioms Erdos149Small.strongChromaticIndex_mono
+#print axioms Erdos149Small.exists_coloring_of_degenerate
+#print axioms Erdos149Small.strongChromaticIndex_le_of_degenerate
+#print axioms Erdos149Small.exists_core_of_counterexample

@@ -12,4 +12,4 @@ rev = "384a0d0e79b08027ae992a3feda8fa75c794806a"
 
 [[lean_lib]]
 name = "ErdosHunt"
-globs = ["ErdosHunt.+"]
+globs = ["ErdosHunt", "ErdosHunt.+"]
