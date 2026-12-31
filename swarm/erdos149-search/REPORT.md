@@ -55,11 +55,11 @@ that they cover all minimal counterexamples.
 | connected 4-regular (`geng -c -d4 -D4`) | 5–14 | 1…88,168 | exact; max per n: 10,12,14,16,18,20,17,15,16,17 |
 | connected 4-regular | 15 | 805,491 | max sq 17 (all 57 B&B-unresolved graphs have ub ≤ 17) |
 | connected 4-regular | 16 | 8,037,418 | max sq **17**: sq ≤ 17 for all (5 graphs with B&B ub 18 were 17-coloured by CaDiCaL); local search found sq = 17 at n=16 |
-| connected 4-regular | 17 | 86,221,634 | PARTIAL, see below |
+| connected 4-regular | 17 | 86,221,634 (8 res/mod parts; total matches OEIS A006820) | sq ≤ 20 for all: a greedy DSATUR colouring with ≤ 20 colours was found for **every** graph (decision mode `-k 20`), so no exact search was needed |
 
 **Theorem-level computational statement:** every graph with Δ ≤ 4 on at most **14** vertices
-has sq ≤ 20 (via the reduction above), and every connected 4-regular graph on at most **16**
-vertices has sq ≤ 20 (in fact ≤ 17 for 11 ≤ n ≤ 16).
+has sq ≤ 20 (via the reduction above), and every connected 4-regular graph on at most **17**
+vertices has sq ≤ 20 (in fact ≤ 17 for 11 ≤ n ≤ 16; for n = 17 only ≤ 20 was certified).
 
 **Graphs with sq ≥ 18 (n ≤ 16):** only two:
 - C₅[2] (`IreRB?NBo`, n=10, sq = 20 = |E|, complete conflict graph). This is the extremal example.
@@ -103,5 +103,5 @@ For 11 ≤ n ≤ 16 the maximum is ≤ 17. That is a gap of 3 below the bound.
 There is no sign of a counterexample. sq drops sharply away from C₅[2]: 20 at n=10, ≤ 17 at
 n ≥ 11 in every class searched. A Δ=4 counterexample would need χ(L(G)²) = 21 > ω(L(G)²), since
 ω ≤ 20 for Δ = 4 by Chung–Gyárfás–Tuza–Trotter. None of the probes came close (best 17).
-Exhaustive search past n ≈ 17 is limited by geng: n = 17 4-regular needs ~3 CPU-hours, and
-n = 18 has ~10⁹ graphs. Pushing further would need genreg or a dedicated generator.
+Exhaustive search past n = 17 is limited by geng: n = 17 4-regular took ~5 CPU-hours, and
+n = 18 has ~10⁹ graphs (~50 CPU-hours). Pushing further would need genreg or a dedicated generator.
