@@ -1,0 +1,6 @@
+sqcheck
+sqcheck_wide
+lsearch
+out_*.txt
+out/cayley64.g6
+out/ls/*.txt

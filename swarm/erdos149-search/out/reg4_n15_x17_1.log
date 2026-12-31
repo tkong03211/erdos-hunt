@@ -1,0 +1,3 @@
+total 440475 crit_candidates 672 HARD(unresolved by B&B, see hits file) 32 maxsq 17 critmax 14 [exact only when DSATUR>=17; 440342 graphs had DSATUR<17, so sq<17]
+hist: 11:1 12:10 13:50 14:30 15:3 16:2 17:5
+crit_hist: 14:6
