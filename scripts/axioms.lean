@@ -1,0 +1,6 @@
+import ErdosHunt
+
+#print axioms ErdosHunt.WOW389a.two_le_degreeSequenceMultiplicity
+#print axioms ErdosHunt.WOW389a.bound_of_le_two_mul
+#print axioms ErdosHunt.WOW389a.conjecture389a_of_card_edges_le
+#print axioms ErdosHunt.WOW389a.conjecture389a_ceil_of_card_edges_le
