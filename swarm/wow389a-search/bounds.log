@@ -1,0 +1,8 @@
+# WOWII 389a search log (ceil variant; main variant = ceil restricted to 4|n). Times on Apple Silicon, <=2 cores.
+[exhaustive geng -c | eval389 -f] n=3..10: all connected graphs (2,6,21,112,853,11117,261080,11716571). viol_ceil=0 viol_main=0 viol_floor=0. n=10 took 9s.
+[validation] eval389 and check_nx.py on J??FFfwt{__: n=11 M=2 q_floor=1 q_ceil=3 A2=2 gamma2=6 rhs_floor=5 rhs_ceil=9 (floor violated, ceil holds) -- matches PR #10203.
+[validation] cegar.py/cegar2.py rediscover a floor violator (n=11, k=2, M=2,q=1,a=2,T=6) and give UNSAT for T=7 on its degree sequence.
+[profile bound, profile_bound.py] random-set+alteration bound excludes every (M,q,a) profile for n in {9,10,11,12,13,17} (rigorous: gamma2 <= sum f(d_i,p) at a fixed p).
+[exhaustive geng -c 11 (2 parts) | eval389 -f] n=11: 1006700565 connected graphs; viol_ceil=0 viol_main=n/a; viol_floor=613 (consistent with known floor counterexample). 744s wall on 2 pipelines.
+[exact-profile] n=14: 1 (M,q,a) profiles survive random-set bound: [(2, 4, 0)]
+[exact-profile] n=21: 3 (M,q,a) profiles survive random-set bound: [(2, 5, 0), (2, 4, 2), (3, 4, 0)]
