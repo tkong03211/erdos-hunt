@@ -1,7 +1,7 @@
 # Erdős #149 (strong chromatic index, Δ = 4): SEARCH agent report
 
 **Status: partial (no counterexample).** No graph with Δ ≤ 4 and sq ≥ 21 was found. Every
-exhaustive range below satisfies sq ≤ 20. Outside n = 9, 10, the largest sq seen in any class or search is 17.
+exhaustive range below satisfies sq ≤ 20. Apart from n = 9 and 10, no graph with exact sq above 17 was found (n = 17 was only certified ≤ 20).
 
 ## Target and definition
 
