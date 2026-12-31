@@ -24,6 +24,6 @@ jobs:
       - name: Check axioms of main theorems
         run: |
           if [ -f scripts/axioms.lean ]; then
-            lake env lean scripts/axioms.lean | tee axioms.log
+            lake env lean scripts/axioms.lean 2>&1 | tee axioms.log
             python3 scripts/check_axioms.py axioms.log
           fi
