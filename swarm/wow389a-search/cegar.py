@@ -49,7 +49,7 @@ def components(n, adj):
         comps.append(c)
     return comps
 
-def run(seq, T, verbose=True, maxiter=10**7):
+def run(seq, T, verbose=True, maxiter=10**7, multi=20):
     n = len(seq)
     pool = IDPool()
     E = {}
@@ -83,16 +83,19 @@ def run(seq, T, verbose=True, maxiter=10**7):
                 s.add_clause([E[(u, v)] for u in C for v in range(n) if v not in Cs])
             nconn += 1
             continue
-        D = two_dom_set(n, adj, T - 1)
+        from cegar2 import two_dom_sets
+        DL = two_dom_sets(n, adj, T - 1, multi)
+        D = DL[0] if DL else None
         if D is None:
             if verbose:
                 print(f"FOUND after {it} iters: gamma2 >= {T}", flush=True)
             return adj
         # pad D to exactly T-1 (supersets of 2-dom sets are 2-dom; cut for padded is weaker,
         # so use D as found - fewer elements => stronger cut is NOT valid; keep D itself)
-        Ds = set(D)
-        ys = []
-        for v in range(n):
+        for D in DL:
+          Ds = set(D)
+          ys = []
+          for v in range(n):
             if v in Ds:
                 continue
             y = pool.id(("y", ncuts, v))
@@ -101,8 +104,8 @@ def run(seq, T, verbose=True, maxiter=10**7):
             for i in range(len(nb)):
                 for j in range(i + 1, len(nb)):
                     s.add_clause([-y, -nb[i], -nb[j]])
-        s.add_clause(ys)
-        ncuts += 1
+          s.add_clause(ys)
+          ncuts += 1
         if verbose and ncuts % 500 == 0:
             print(f"  iter {it} cuts {ncuts} {time.time()-t0:.1f}s", flush=True)
     return "timeout"

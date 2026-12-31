@@ -42,7 +42,29 @@ def totalizer(lits, pool, clauses):
                 clauses.append(c)
     return R
 
-def run(n, M, q, a, k=None, verbose=True, T=None, timeout=None):
+def two_dom_sets(n, adj, t, limit):
+    """Up to `limit` distinct 2-dominating sets of size <= t (blocking clauses)."""
+    from pysat.card import CardEnc, EncType
+    pool = IDPool()
+    x = [pool.id(("x", v)) for v in range(n)]
+    cl = []
+    for v in range(n):
+        nb = sorted(adj[v])
+        if len(nb) < 2:
+            cl.append([x[v]]); continue
+        for u in nb:
+            cl.append([x[v]] + [x[w] for w in nb if w != u])
+    card = CardEnc.atmost(lits=x, bound=t, vpool=pool, encoding=EncType.seqcounter)
+    out = []
+    with Cadical153(bootstrap_with=cl + card.clauses) as s:
+        while len(out) < limit and s.solve():
+            m = set(l for l in s.get_model() if l > 0)
+            D = [v for v in range(n) if x[v] in m]
+            out.append(D)
+            s.add_clause([-x[v] for v in D])   # block D and its supersets
+    return out
+
+def run(n, M, q, a, k=None, verbose=True, T=None, timeout=None, multi=20, indep=True):
     if k is None:
         k = (n + 3) // 4
     if T is None:
@@ -73,6 +95,17 @@ def run(n, M, q, a, k=None, verbose=True, T=None, timeout=None):
         for j in range(1, n - 1):
             cl.append([-o(v, j), o(w, j + 1)])
         cl.append([-o(v, n - 1)])     # deg(v)=n-1 would need deg(w)>=n
+    if indep:
+        # gamma_2 >= T forces: every set S of n-T+1 vertices of degree >= 2 spans an edge
+        # (else V \ S is 2-dominating of size T-1). Vertices a..n-1 have degree >= 3.
+        import itertools
+        hi = list(range(a, n))
+        sz = n - T + 1
+        if 0 < sz <= len(hi):
+            from math import comb
+            if comb(len(hi), sz) <= 200000:
+                for S in itertools.combinations(hi, sz):
+                    cl.append([E[(u, v)] for u, v in itertools.combinations(S, 2)])
     s = Cadical153(bootstrap_with=cl)
     it = 0; ncuts = 0; nconn = 0; t0 = time.time()
     while True:
@@ -97,25 +130,27 @@ def run(n, M, q, a, k=None, verbose=True, T=None, timeout=None):
                 s.add_clause([E[(u, v)] for u in C for v in range(n) if v not in Cs])
             nconn += 1
             continue
-        D = two_dom_set(n, adj, T - 1)
+        Ds_list = two_dom_sets(n, adj, T - 1, multi)
+        D = Ds_list[0] if Ds_list else None
         if D is None:
             if verbose:
                 print(f"FOUND n={n} M={M} q={q} a={a} k={k} T={T} after {it} iters", flush=True)
                 print("adj", [sorted(x) for x in adj], flush=True)
             return adj, it, ncuts
-        Ds = set(D)
-        ys = []
-        for v in range(n):
-            if v in Ds:
-                continue
-            y = pool.id(("y", ncuts, v))
-            ys.append(y)
-            nb = [E[(v, u)] for u in D]
-            for i in range(len(nb)):
-                for j in range(i + 1, len(nb)):
-                    s.add_clause([-y, -nb[i], -nb[j]])
-        s.add_clause(ys)
-        ncuts += 1
+        for D in Ds_list:
+            Ds = set(D)
+            ys = []
+            for v in range(n):
+                if v in Ds:
+                    continue
+                y = pool.id(("y", ncuts, v))
+                ys.append(y)
+                nb = [E[(v, u)] for u in D]
+                for i in range(len(nb)):
+                    for j in range(i + 1, len(nb)):
+                        s.add_clause([-y, -nb[i], -nb[j]])
+            s.add_clause(ys)
+            ncuts += 1
         if verbose and ncuts % 1000 == 0:
             print(f"  iter {it} cuts {ncuts} {time.time()-t0:.1f}s", flush=True)
 

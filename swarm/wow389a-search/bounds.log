@@ -6,3 +6,11 @@
 [exhaustive geng -c 11 (2 parts) | eval389 -f] n=11: 1006700565 connected graphs; viol_ceil=0 viol_main=n/a; viol_floor=613 (consistent with known floor counterexample). 744s wall on 2 pipelines.
 [exact-profile] n=14: 1 (M,q,a) profiles survive random-set bound: [(2, 4, 0)]
 [exact-profile] n=21: 3 (M,q,a) profiles survive random-set bound: [(2, 5, 0), (2, 4, 2), (3, 4, 0)]
+[exact-profile] n=14 M=2 q=4 a=0 T=8: UNSAT (no graph with gamma2>=T) iters=354 cuts=353 11.5s
+[exact-profile] n=14 done in 11.6s; ALL EXCLUDED
+[exact-profile] n=15: 1 (M,q,a) profiles survive random-set bound: [(2, 4, 0)]
+[note] duplicate n=15 / n=21 "[exact-profile]" header lines above come from drivers killed (n=15 whole-profile CEGAR >25 min without finishing; n=21 driver killed before any result). n=15+ NOT exactly excluded.
+[exact fixed-seq cegar.py] n=15 seq 3,3,4,4,5,5,6,6,7,7,8,8,9,9,10 T=8: UNSAT, 15 iters, 280 cuts, 225s (only one of ~1680 surviving n=15 sequences).
+[free SA sa389, run_sa.sh] n=12..21, 20 seeds x 1e6 iters (n=21 partial): best gamma2-(RHS_ceil+1) = -3 (12,13,14,17-21), -2 (15,16). No violation. Results: sa_free_results.txt
+[free SA sa389] n=31 started, killed (slow) - no result.
+[degree-preserving SA seq_sa_batch.py] n=14..24 (n=24 partial): every surviving (M,q,a) profile, packed seq + <=4 surviving perturbations, 4 seeds x 3e5 swaps: best gap -2 (n=16), otherwise -3/-4. No violation. Results: sa_seq_results.txt
