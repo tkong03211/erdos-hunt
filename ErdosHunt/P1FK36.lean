@@ -32,5 +32,10 @@ theorem perfect_one_factorization_K36 :
     ∃ c : Sym2 (Fin (2 * 18)) → Fin (2 * 18 - 1), OneFactorization.IsPerfectOneFactorization c :=
   ⟨_, P1FStarter.isPerfect (n := 35) (by decide) c1 c2 c3 cI cS c4⟩
 
+/-- Same statement with literal sizes. -/
+theorem perfect_one_factorization_K36' :
+    ∃ c : Sym2 (Fin 36) → Fin 35, OneFactorization.IsPerfectOneFactorization c :=
+  perfect_one_factorization_K36
+
 end P1FK36
 

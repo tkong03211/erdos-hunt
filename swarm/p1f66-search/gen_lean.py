@@ -53,5 +53,10 @@ theorem {thm} :
     ∃ c : Sym2 (Fin (2 * {half})) → Fin (2 * {half} - 1), OneFactorization.IsPerfectOneFactorization c :=
   ⟨_, P1FStarter.isPerfect (n := {n}) (by decide) c1 c2 c3 cI cS c4⟩
 
+/-- Same statement with literal sizes. -/
+theorem {thm}' :
+    ∃ c : Sym2 (Fin {m}) → Fin {n}, OneFactorization.IsPerfectOneFactorization c :=
+  {thm}
+
 end P1F{name}
 """)

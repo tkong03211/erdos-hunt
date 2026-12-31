@@ -1,0 +1,45 @@
+# p1f66-search bounds log  (date 2026-12-30; machine: shared 8-core Mac, <=2 cores used)
+# format: construction | symmetry | method | effort | result
+
+## Sanity (starter_search.c, backtracking + premature-cycle pruning, MRV over elements/differences)
+Z_9  starters | none | exhaustive | 34 nodes | no perfect starter (consistent with literature)
+Z_11,15,21,25,27,29,33,35 | none | first-solution | 13 .. 2.1e7 nodes (35: 36 s) | perfect starter found each time
+  growth of nodes-to-first-solution ~x3 per +2 in n  -> extrapolated ~1e14+ nodes for Z_65 (infeasible here)
+Z_35 starter found -> K36 table verified by check_p1f.py (independent), corrupted table rejected
+Z_9 patterned starter -> correctly rejected by check_p1f.py
+Z_29 M=<-1>, Z_31 M=<5>, Z_37 M=<10>: multiplier-invariant perfect starters found instantly (code OK for primes)
+
+## Z_65 multiplier-invariant starters (exhaustive, no node limit)
+M=<3>     |M|=12 | 88 nodes        | exhausted, 0 perfect
+M=<6>     |M|=12 | 123 nodes       | exhausted, 0
+M=<9,12>  |M|=12 | 10 nodes        | exhausted, 0
+M=<16,19> |M|=12 | 66 nodes        | exhausted, 0
+M=<9>     |M|=6  | 1371 nodes      | exhausted, 0
+M=<16,36> |M|=6  | 12376 nodes     | exhausted, 0
+M=<12>    |M|=4  | 4028 nodes      | exhausted, 0
+M=<14,27> |M|=4  | 1.6e6 nodes 31s | exhausted, 0
+M=<21>    |M|=4  | 8.2e5 nodes 13s | exhausted, 0
+M=<34>    |M|=4  | 4.1e5 nodes 7s  | exhausted, 0
+M=<16>(3), <14>(2), <51>(2): partially run, then abandoned after the THEOREM below proved them empty.
+Subgroups containing -1 force the patterned starter {x,-x} (not perfect for composite n).
+
+THEOREM (proved by hand, see REPORT.md): for composite odd n, a starter in Z_n invariant under a
+multiplier m != 1 with gcd(m-1, n) > 1 is never perfect. For n = 65 every nontrivial subgroup of
+Z_65^* contains such an m or contains -1  =>  NO multiplier-invariant perfect starter in Z_65.
+Same argument kills multiplier-invariant even starters in Z_64 (every odd m fixes 32), and for
+Z_69, Z_75, Z_77 the same reasoning leaves only M = {1,-1} (patterned), so no multiplier-invariant
+perfect starters exist for K70, K76 (cyclic), K78 either.
+
+## Calibration (exhaustive multiplier-invariant search, smaller composite n)
+Z_35: all 9 subgroups without -1 exhausted, 0 perfect  (consistent with theorem)
+Z_39: all 9 exhausted, 0 perfect
+Z_45: all 9 exhausted, 0 perfect
+
+## Z_65 unrestricted starters (lottery runs)
+ejection-chain local search (ls_search.c): cannot even complete Z_27 (best 12/13 pairs in 60 s) -> abandoned
+backtracking, restarts every 1e9 nodes, seed 7, 1 core, ~90 min    : see REPORT.md final line (no solution)
+backtracking + exact lookahead MRV, restarts every 2e7 nodes, seed 11, 1 core, ~80 min : see REPORT.md (no solution)
+
+## Literature calibration
+Pike K56 (even starter in Z_54 from merged Z_27 starters, Wolfe method): ~1,064,700 CPU-hours.
+Wolfe K52: 7.494e9 starter pairs in Z_25 tested. Wolfe merge needs 2n = 4m; 66 is not 0 mod 4.
