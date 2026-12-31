@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Reject sorry / admit / axiom
+        run: scripts/check_clean.sh build.log
+      - name: Check axioms of main theorems
+        run: |
+          if [ -f scripts/axioms.lean ]; then
+            lake env lean scripts/axioms.lean | tee axioms.log
+            python3 scripts/check_axioms.py axioms.log
+          fi
